@@ -31,6 +31,10 @@ export class HomePage {
     await expect(this.header.getByText("Logged in as")).toHaveText(`Logged in as ${name}`);
   }
 
+  async openProducts(): Promise<void> {
+    await this.header.getByRole("link", { name: /Products$/ }).click();
+  }
+
   async logout(): Promise<void> {
     await this.header.getByRole("link", { name: "Logout" }).click();
   }
