@@ -22,4 +22,9 @@ export class ProductDetailsPage {
     await expect(this.information.getByText(/^Condition:\s*\S/), "Product condition").toBeVisible();
     await expect(this.information.getByText(/^Brand:\s*\S/), "Product brand").toBeVisible();
   }
+
+  async addToCart(quantity: number): Promise<void> {
+    await this.information.getByRole("spinbutton").fill(String(quantity));
+    await this.information.getByRole("button", { name: "Add to cart" }).click();
+  }
 }
