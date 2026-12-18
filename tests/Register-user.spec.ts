@@ -1,6 +1,7 @@
+import { expect } from "@playwright/test";
 import { test } from "../fixtures/test";
 
-test("Register User", async ({ signupPage, homePage, accountPage, newUser }) => {
+test("Register User", async ({ page, signupPage, homePage, accountPage, newUser }) => {
   await signupPage.expectSignupFormVisible();
   await signupPage.startRegistration(newUser.name, newUser.email);
 
@@ -15,4 +16,7 @@ test("Register User", async ({ signupPage, homePage, accountPage, newUser }) => 
   await homePage.deleteAccount();
   await accountPage.expectAccountDeleted();
   await accountPage.continue();
+
+  await homePage.expectVisible();
+  await expect(page.getByRole("link", { name: "Signup / Login" })).toBeVisible();
 });
