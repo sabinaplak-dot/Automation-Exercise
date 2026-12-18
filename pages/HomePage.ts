@@ -23,12 +23,25 @@ export class HomePage {
     await expect(this.logo).toBeVisible();
   }
 
+  async openTestCases(): Promise<void> {
+    await this.header.getByRole("link", { name: /Test Cases$/ }).click();
+  }
+
   async openSignup(): Promise<void> {
     await this.header.getByRole("link", { name: "Signup / Login" }).click();
   }
 
+  async openContactUs(): Promise<void> {
+    await this.header.getByRole("link", { name: /Contact us/i }).click();
+    await this.page.waitForURL("/contact_us", { waitUntil: "domcontentloaded" });
+  }
+
   async expectLoggedInAs(name: string): Promise<void> {
     await expect(this.header.getByText("Logged in as")).toHaveText(`Logged in as ${name}`);
+  }
+
+  async openProducts(): Promise<void> {
+    await this.header.getByRole("link", { name: /Products$/ }).click();
   }
 
   async logout(): Promise<void> {
@@ -37,5 +50,9 @@ export class HomePage {
 
   async deleteAccount(): Promise<void> {
     await this.header.getByRole("link", { name: "Delete Account" }).click();
+  }
+
+  async openCart(): Promise<void> {
+    await this.header.getByRole("link", { name: /Cart$/ }).click();
   }
 }

@@ -1,5 +1,6 @@
 import { expect, test as base, type APIResponse } from "@playwright/test";
 import { AccountPage } from "../pages/AccountPage";
+import { ContactUsPage } from "../pages/ContactUsPage";
 import { HomePage } from "../pages/HomePage";
 import { SignupPage } from "../pages/SignupPage";
 import { createTestUser, type TestUser } from "../test-data/users";
@@ -8,6 +9,7 @@ type Fixtures = {
   homePage: HomePage;
   signupPage: SignupPage;
   accountPage: AccountPage;
+  contactUsPage: ContactUsPage;
   newUser: TestUser;
   registeredUser: TestUser;
 };
@@ -31,6 +33,10 @@ export const test = base.extend<Fixtures>({
 
   accountPage: async ({ page }, use) => {
     await use(new AccountPage(page));
+  },
+
+  contactUsPage: async ({ page }, use) => {
+    await use(new ContactUsPage(page));
   },
 
   newUser: async ({ request }, use) => {
